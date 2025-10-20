@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AMRI STORE — Nokos WhatsApp</title>
+  <style>
+    :root{
+      --bg:#f7f7f9;
+      --card:#ffffff;
+      --accent:#e53935;
+      --muted:#6b6b6b;
+      --text:#111;
+      --glass: rgba(255,255,255,0.6);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+    }
+
+    .store-wrap{
+      width:100%;
+      max-width:980px;
+      background:var(--card);
+      border-radius:12px;
+      box-shadow:0 10px 30px rgba(20,20,40,0.08);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 420px 1fr;
+      gap:0;
+    }
+
+    /* left: QR area */
+    .left {
+      background: linear-gradient(90deg, #fff 0%, #fff 100%);
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+      border-right:1px solid #f0f0f2;
+    }
+    .logo {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      width:100%;
+      justify-content:space-between;
+    }
+    .logo h1{
+      font-size:20px;
+      margin:0;
+      letter-spacing:1px;
+    }
+    .nmid{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:4px;
+    }
+    .qris-box{
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px;
+      background:linear-gradient(180deg, #fafafa, #fff);
+      border-radius:8px;
+      box-shadow: inset 0 1px 0 rgba(0,0,0,0.02);
+    }
+    .qris-box img{
+      max-width:100%;
+      height:auto;
+      display:block;
+      border-radius:6px;
+    }
+    .qr-actions{
+      width:100%;
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      margin-top:6px;
+    }
+    .btn{
+      background:var(--accent);
+      color:#fff;
+      border:0;
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      font-size:14px;
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid #f0b1b1;
+      font-weight:600;
+    }
+
+    /* right: product & instructions */
+    .right{
+      padding:28px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .product-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+    }
+    .product-title h2{
+      margin:0;
+      font-size:22px;
+      letter-spacing:0.4px;
+    }
+    .price{
+      background:linear-gradient(90deg,#fff,#fff);
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      border:1px dashed #ffdede;
+    }
+    .desc{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+    .features{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:6px;
+    }
+    .chip{
+      padding:8px 10px;
+      border-radius:999px;
+      background:var(--glass);
+      border:1px solid #f0f0f2;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .steps{
+      margin-top:6px;
+      padding:14px;
+      background:#fff8f8;
+      border-radius:8px;
+      border:1px solid #ffecec;
+    }
+    .steps ol{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+    }
+    .steps li{ margin:8px 0; }
+
+    .actions-row{
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      align-items:center;
+    }
+    .note{
+      color:#9a9a9a;
+      font-size:13px;
+    }
+
+    footer{
+      margin-top:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* responsive */
+    @media (max-width:860px){
+      .store-wrap{
+        grid-template-columns:1fr;
+      }
+      .left{ order:2; border-right:0; border-top:1px solid #f0f0f2 }
+      .right{ order:1 }
+    }
+  </style>
+</head>
+<body>
+  <main class="store-wrap" role="main">
+    <section class="left" aria-labelledby="q-title">
+      <div class="logo">
+        <div>
+          <h1 id="q-title">AMRI STORE</h1>
+          <div class="nmid">NMID: ID1025422361481</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700;color:var(--muted)">#NOKOS WA</div>
+        </div>
+      </div>
+
+      <div class="qris-box" aria-hidden="false">
+        <!-- Ganti src ke nama file QRIS Anda -->
+        <img id="qrisImage" src="qris-amri-store.png" alt="QRIS AMRI STORE - scan untuk pembayaran" />
+      </div>
+
+      <div class="qr-actions">
+        <a class="btn" id="openQR" href="#" onclick="openImage(event)">Buka / Unduh QRIS</a>
+        <button class="btn secondary" id="copyPrice" onclick="copyPrice()">Salin Harga</button>
+      </div>
+
+      <div style="font-size:12px;color:var(--muted); margin-top:10px; text-align:center;">
+        Scan QRIS di atas dengan aplikasi bank/QRIS Anda, atau konfirmasi pembayaran lewat WhatsApp.
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="product-title">
+        <div>
+          <h2>Nokos WhatsApp — 1 Hari</h2>
+          <div class="desc">Satu kali pakai — nomor virtual untuk verifikasi aplikasi (OTP). Aman & cepat.</div>
+        </div>
+        <div>
+          <div class="price" id="priceText">Rp6.000</div>
+        </div>
+      </div>
+
+      <div class="features" aria-hidden="false">
+        <div class="chip">Pembayaran: QRIS (All Payment)</div>
+        <div class="chip">Durasi: 1 Hari / per pembelian</div>
+        <div class="chip">Pengiriman: Konfirmasi via WhatsApp</div>
+      </div>
+
+      <div class="steps" aria-labelledby="cara-order">
+        <h3 id="cara-order" style="margin:0 0 8px 0">Cara Order (cepat)</h3>
+        <ol>
+          <li>Pilih jumlah pembelian (saat ini 1 = Rp6.000).</li>
+          <li>Scan QRIS di sebelah kiri menggunakan aplikasi bank/QRIS Anda atau klik tombol "Buka / Unduh QRIS" lalu bayar sesuai harga.</li>
+          <li>Setelah bayar, klik tombol <strong>Konfirmasi Pembayaran</strong> di bawah dan kirim bukti (screenshoot/nomor transaksi).</li>
+          <li>Tim kami akan memproses & mengirim Nokos WhatsApp ke Anda lewat chat WhatsApp (balasan otomatis/manual).</li>
+        </ol>
+      </div>
+
+      <div class="actions-row">
+        <!-- Gunakan WhatsApp channel link yang user berikan -->
+        <a class="btn" id="waLink" href="https://whatsapp.com/channel/0029Vb6u0d6HgZWfNz3ON90A" target="_blank" rel="noopener">Hubungi / Konfirmasi (WhatsApp Channel)</a>
+
+        <!-- Jika Anda punya nomor WA penjual, ganti href ke https://wa.me/62xxxxxxxxxx?text=Pesan -->
+        <a class="btn secondary" id="paymentNote" href="#" onclick="showPaymentNote(event)">Info Pembayaran</a>
+      </div>
+
+      <div class="note" id="paymentInstruction">
+        Harga: <strong>Rp6.000</strong>. Gunakan QRIS di atas. Setelah transfer/scan, konfirmasi lewat WhatsApp channel. Jangan lupa lampirkan bukti pembayaran.
+      </div>
+
+      <footer>
+        <div>
+          <strong>AMRI STORE</strong> — Nokos WhatsApp
+        </div>
+        <div>
+          Dicetak oleh: <span style="font-weight:700">93600915</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // buka gambar di tab baru (download friendly)
+    function openImage(e){
+      e.preventDefault();
+      const img = document.getElementById('qrisImage').src;
+      if(!img){
+        alert('Gambar QRIS belum di-upload. Silakan simpan gambar QRIS di folder
